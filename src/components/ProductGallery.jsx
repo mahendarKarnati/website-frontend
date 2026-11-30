@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { productImageUrl } from '../backendUrl';
 import ProductImage from './ProductImage';
 
 const ZOOM_LEVELS = [1, 1.5, 2, 2.5, 3];
@@ -117,7 +118,7 @@ function ZoomablePhoto({ src, alt }) {
           <div className="gallery-lens" aria-hidden="true" style={{
             left: lens.x, top: lens.y, width: lens.size, height: lens.size,
           }}>
-            <img src={src} alt="" draggable={false} style={{
+            <img src={productImageUrl(src)} alt="" draggable={false} style={{
               width: lens.width, height: lens.height, left: lens.imageLeft, top: lens.imageTop,
             }} />
           </div>

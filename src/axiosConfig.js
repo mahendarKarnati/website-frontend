@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { getApiErrorMessage } from './apiError';
+import { backendUrl } from './backendUrl';
 import { notify } from './toast';
 
-const api = axios.create({ baseURL: '/api', timeout: 15000 });
+const api = axios.create({ baseURL: backendUrl('/api'), timeout: 15000 });
 const writeMessages = {
   post: 'Created successfully.',
   put: 'Changes saved.',

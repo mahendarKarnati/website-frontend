@@ -16,6 +16,14 @@ Create a Docker web service from this repository in the same workspace and regio
 
 NGINX serves `dist`, including the Home carousel media, and forwards `/api`, `/uploads`, and `/ws` to Spring Boot. Verify that `/home` opens, `/api/theme` and `/ws/info` return JSON, and a product image remains available after a backend redeploy.
 
+## Deploy the frontend on Vercel
+
+Set the project root to this frontend folder. The `vercel.json` file builds the Vite site to `dist` and routes direct visits to pages such as `/home` through React Router.
+
+In the Vercel project's environment variables, set `VITE_BACKEND_URL` to the backend's public HTTPS origin, for example `https://sneha-api.onrender.com`. Use the origin before the `/api` path. Set `VITE_GOOGLE_MAPS_API_KEY` if you use checkout map selection. Redeploy the frontend to apply build-time values.
+
+Set `APP_ALLOWEDORIGINS` on the Render backend to the Vercel frontend origin and redeploy the backend. If you configure the backend through the `backend.properties` secret file, use `app.allowed-origins` there.
+
 ## Store administration
 
 Administrators can open **Store appearance** and **Audit log** from the dashboard. Theme changes preview immediately in the appearance editor. Select **Default** for an individual setting or **Restore all defaults**, then **Save theme**. Use the audit log's search, filters, and pagination to inspect API activity.

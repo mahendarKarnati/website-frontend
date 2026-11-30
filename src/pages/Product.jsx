@@ -5,6 +5,7 @@ import { Client } from '@stomp/stompjs';
 import api from '../axiosConfig';
 import { AuthContext } from '../AuthContext';
 import { getApiErrorMessage } from '../apiError';
+import { backendUrl } from '../backendUrl';
 import { useCart } from '../CartContext';
 import { normalizePage } from '../collections';
 import { notify } from '../toast';
@@ -42,7 +43,7 @@ function Product() {
   useEffect(() => {
     if (!selectedVariantId) return undefined;
     const client = new Client({
-      webSocketFactory: () => new SockJS('/ws'),
+      webSocketFactory: () => new SockJS(backendUrl('/ws')),
       reconnectDelay: 3000,
       debug: () => {},
     });
