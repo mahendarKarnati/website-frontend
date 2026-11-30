@@ -38,7 +38,7 @@ export default function AdminDashboard() {
   return (
     <div className="dashboard-page admin-overview">
       <section className="workspace-banner">
-        <div><span className="eyebrow">Store administration</span><h1>Store overview</h1></div>
+        <div><span className="eyebrow">administration</span><h1>Store overview</h1></div>
         <Link className="dashboard-primary-action" to="/admin/theme"><i className="bi bi-palette" /> Store appearance</Link>
       </section>
 
